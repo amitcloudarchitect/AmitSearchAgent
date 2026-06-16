@@ -9,6 +9,7 @@ from langchain_openai import AzureChatOpenAI
 from langchain_ollama import ChatOllama
 from tavily import TavilyClient
 from langchain_tavily import TavilySearch
+import os
 
 #tavily = TavilyClient()
 
@@ -29,9 +30,16 @@ from langchain_tavily import TavilySearch
 
 
 #llm = ChatOpenAI()
+
+
+api_key = os.getenv("AZUREOPENAI_API_KEY")
+
+print(api_key)
+#print(api_key[:10])
+
 llm = ChatOpenAI(
     base_url="https://getronicsagenticopenai.openai.azure.com/openai/v1",
-    api_key="2h89iEewbZXRhyThY8R4oblPByPLtTFn8HOhJOE4PH7SuXARl82CJQQJ99CFAC5RqLJXJ3w3AAABACOGeEjv",
+    api_key=api_key,
     model="gpt-4.1-mini"          
 )
 #llm = ChatOllama(model="gemma3:4b",temperature=0)
@@ -40,7 +48,7 @@ agent = create_agent(model=llm, tools=tools)
 
 def main():
     print("Hello from Amit Langchain course")
-    result = agent.invoke({"messages": [HumanMessage(content="search for 3 job postings for an ai engineer using langchain in the bay area on linkedin and list their details")]})
+    result = agent.invoke({"messages": [HumanMessage(content="search for 3 job postings for an ai engineer using langchain in India on linkedin and list their details")]})
     print(result)
 
 if __name__ == "__main__":
